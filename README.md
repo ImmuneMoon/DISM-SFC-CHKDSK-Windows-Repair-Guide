@@ -61,6 +61,8 @@ then type cmd, or powershell, and right-click on the "Command Prompt", or "Power
 8. Restart your computer once the processes are finished, and you've scheduled *chkdsk*, for the changes to take effect.
   *chkdsk* will run after your system has restarted.
 
+Learning IT support? These repairs are good hands-on practice for CompTIA A+. See my [IT Support Careers and Certifications guide](https://github.com/ImmuneMoon/IT-Support-Careers-and-Certifications#112-practice-with-this-sites-guides).
+
 ## ☕ Support the Project
 
 If you find this project helpful and want to support further development by Fulllion Creative Works, consider leaving a tip!
