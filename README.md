@@ -40,10 +40,11 @@ then type cmd, or powershell, and right-click on the "Command Prompt", or "Power
 4. From your chosen window, first type, or paste (Ctrl+V), into the window:
   **DISM /Online /Cleanup-Image /RestoreHealth**
    Then press *Enter* and wait for the process to complete.
-<img width="1096" height="632" alt="image" src="https://github.com/user-attachments/assets/b3b4091f-8aa0-4e36-ae30-adca8732314e" />
 
-    *This process can take some time*. The system will scan the Windows image for corrupted files and then download 
-    and replace the corrupted files from Windows Update if any are found.
+   <img width="1096" height="632" alt="image" src="https://github.com/user-attachments/assets/b3b4091f-8aa0-4e36-ae30-adca8732314e" />
+
+   *This process can take some time*. The system will scan the Windows image for corrupted files and then download 
+   and replace the corrupted files from Windows Update if any are found.
    If the process fails, run it from *Safe Mode*.
 
    What the parts mean: `/Online` works on the Windows you're running right now, `/Cleanup-Image` works on Windows' own store of system files (the "image"), and `/RestoreHealth` scans that store and repairs it, downloading good copies from Windows Update. The PC needs to be online.
@@ -54,7 +55,7 @@ then type cmd, or powershell, and right-click on the "Command Prompt", or "Power
 
    To start in *Safe Mode*: open **Settings** (click the Start button, type `settings`, press *Enter*). On Windows 11 click **System** > **Recovery**; on Windows 10 click **Update & Security** > **Recovery**. Next to (or under) **Advanced startup**, click **Restart now**. After the restart, choose **Troubleshoot** > **Advanced options** > **Startup Settings** > **Restart**, then press *5* for **Safe Mode with Networking** (DISM needs the internet) or *4* for plain **Safe Mode**. If the PC asks for a BitLocker recovery key, see the BitLocker note in [Fix Stuck Windows Update Prompts](https://github.com/ImmuneMoon/Fix-Stuck-Windows-Update-Prompts#if-windows-wont-start-afterward). To leave Safe Mode, just restart normally.
 
-6. From your same chosen window, then type, or paste (Ctrl+V), into the window:
+5. From your same chosen window, then type, or paste (Ctrl+V), into the window:
   **sfc /scannow**
    Then press *Enter* and wait for the process to complete.
 
@@ -67,11 +68,11 @@ then type cmd, or powershell, and right-click on the "Command Prompt", or "Power
    * **If you see** `You must be an administrator running a console session in order to use the sfc utility.`, the window isn't an administrator window. Close it and start again from step 1.
    * **The window:** keep it open until it reaches 100% and shows one of those messages. Closing it stops the scan.
 
-7. Finally, type the following command and press *Enter* to schedule a scan that will run on the next reboot:
+6. Finally, type the following command and press *Enter* to schedule a scan that will run on the next reboot:
   **chkdsk [DRIVE LETTER] /f /r**
    This is where the drive letter you noted earlier is needed, for example, your command may look like
    **chkdsk C: /f /r**
-   if Windows in on your *C:* drive.
+   if Windows is on your *C:* drive.
    The */f* parameter fixes file system errors, and the */r* parameter finds and repairs bad sectors.
    Since we are checking the system drive in this case, you will be prompted to schedule the check for the next system restart. 
   When prompted, type *Y* and press *Enter*.
@@ -84,7 +85,7 @@ then type cmd, or powershell, and right-click on the "Command Prompt", or "Power
    * **If you see** a message that the drive can't be found or the parameter is incorrect, check the drive letter and the colon after it (`C:`), and the spaces between the parts.
    * **The window:** once it says the volume will be checked, you can close it.
 
-8. Restart your computer once the processes are finished, and you've scheduled *chkdsk*, for the changes to take effect.
+7. Restart your computer once the processes are finished, and you've scheduled *chkdsk*, for the changes to take effect.
   *chkdsk* will run after your system has restarted.
 
    To restart, click the Start button, then the **Power** button, then **Restart**. Before Windows loads, a black screen shows the drive being scanned and repaired with a percentage (unsure of the exact wording). With */r* this can take an hour or more on a large or slow drive. Don't turn the PC off; let it finish and Windows will start by itself.
